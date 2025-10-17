@@ -50,3 +50,16 @@ print("SVM Metrics:", evaluate_model(svm_model, X_test, y_test))
 import pandas as pd
 feature_importances = pd.Series(rf_model.feature_importances_, index=data.feature_names).sort_values(ascending=False)
 print("Feature Importances (Random Forest):\n", feature_importances)
+
+#save trained model
+
+model_file = "random_forest_trained_model.pkl"
+import pickle
+with open(model_file,"wb") as file:
+    pickle.dump(rf_model,file)
+print("model was successiful saved")
+
+#load the model and predict
+
+breast_cancer_predector_model = pickle.load(open("random_forest_trained_model.pkl","rb"))
+output_predicted = breast_cancer_predector_model.predict(X_test)
